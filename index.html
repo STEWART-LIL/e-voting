@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Voting Simulation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- LOGIN SECTION -->
+  <section id="loginSection" class="card">
+    <h2>Login</h2>
+    <input type="text" id="loginName" placeholder="Username">
+    <input type="text" id="loginAadhar" placeholder="Aadhar Number">
+    <button onclick="login()">Login</button>
+    <p>Don't have an account? <span onclick="showSignup()" class="link">Sign Up</span></p>
+  </section>
+
+  <!-- SIGNUP SECTION -->
+  <section id="signupSection" class="card">
+    <h2>Sign Up</h2>
+    <input type="text" id="signupName" placeholder="Username">
+    <input type="text" id="signupAadhar" placeholder="Aadhar Number">
+    <button onclick="signup()">Register</button>
+    <p>Already registered? <span onclick="showLogin()" class="link">Login</span></p>
+  </section>
+
+  <!-- ADMIN DASHBOARD -->
+  <section id="adminSection" class="card">
+    <h2>Admin Dashboard</h2>
+    <p>Total Registered Users: <span id="totalUsers">0</span></p>
+    <div id="userList"></div>
+
+    <h3>Create Election</h3>
+    <input type="number" id="numCandidates" placeholder="Number of Candidates" min="1">
+    <div id="candidateInputs"></div>
+    <button onclick="createElection()">Create Election</button>
+    <button onclick="endElection()" class="danger" id="endElectionBtn">End Election</button>
+    <button onclick="clearData()" class="danger">Clear All Data</button>
+  </section>
+
+  <!-- VOTER DASHBOARD -->
+  <section id="voterSection" class="card">
+    <h2>Voting Section</h2>
+    <div id="voteButtons"></div>
+    <div id="voteResult">
+      <h3>Election Results</h3>
+      <div id="results"></div>
+      <p id="winnerText"></p>
+    </div>
+    <button id="voterLogoutBtn" onclick="logout()">Logout</button>
+  </section>
+
+  <!-- LOGOUT BUTTON FOR ADMIN -->
+  <button id="logoutBtn" onclick="logout()">Logout</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
